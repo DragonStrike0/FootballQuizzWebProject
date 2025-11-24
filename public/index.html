@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Football Quiz</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="pitch-overlay"></div>
+
+<div class="container">
+
+    <div id="login-view" class="main-card">
+        <div class="card-header">
+            <i class="fas fa-trophy fa-3x gold-icon"></i>
+            <h1>KICK OFF</h1>
+            <p>Enter the Stadium</p>
+        </div>
+        <div class="input-group">
+            <i class="fas fa-user"></i>
+            <input type="text" id="username" placeholder="Player Name (admin/student)">
+        </div>
+        <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="password" placeholder="Password">
+        </div>
+        <button id="login-btn" class="btn-primary">ENTER PITCH</button>
+    </div>
+
+    <div id="dashboard-view" class="hidden">
+
+        <header class="scoreboard">
+            <div class="user-profile">
+                <i class="fas fa-shirt"></i>
+                <span id="user-display">Player 1</span>
+            </div>
+            <div class="app-title">ULTIMATE QUIZ LEAGUE</div>
+            <button id="logout-btn" class="btn-danger"><i class="fas fa-sign-out-alt"></i> EXIT</button>
+        </header>
+
+        <div id="admin-section" class="admin-panel hidden">
+            <h3><i class="fas fa-clipboard-list"></i> Coach's Corner (Add Question)</h3>
+            <div class="admin-grid">
+                <input type="text" id="new-question" placeholder="New Question...">
+                <input type="text" id="new-answer" placeholder="The Answer...">
+                <button id="add-quiz-btn" class="btn-success"><i class="fas fa-plus-circle"></i> ADD</button>
+            </div>
+        </div>
+
+        <div class="quiz-container">
+            <h2 class="section-title"><i class="far fa-futbol"></i> MATCH DAY QUIZ</h2>
+            <div id="quiz-list" class="grid-layout">
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
