@@ -1,6 +1,5 @@
 const db = require('../config/db');
 
-// Récupérer tous les quiz
 exports.getAllQuizzes = (req, res) => {
     db.query('SELECT * FROM quizzes ORDER BY created_at DESC', (err, results) => {
         if (err) return res.status(500).json(err);
@@ -8,7 +7,6 @@ exports.getAllQuizzes = (req, res) => {
     });
 };
 
-// Ajouter un quiz
 exports.addQuiz = (req, res) => {
     const { question, answer } = req.body;
     const sql = 'INSERT INTO quizzes (question, answer) VALUES (?, ?)';
@@ -18,7 +16,6 @@ exports.addQuiz = (req, res) => {
     });
 };
 
-// Supprimer un quiz
 exports.deleteQuiz = (req, res) => {
     const { id } = req.params;
     db.query('DELETE FROM quizzes WHERE id = ?', [id], (err) => {
@@ -26,7 +23,6 @@ exports.deleteQuiz = (req, res) => {
         res.json({ success: true, message: 'Quiz supprimé' });
     });
 };
-// Mettre à jour un quiz
 exports.updateQuiz = (req, res) => {
     const { id } = req.params;
     const { question, answer } = req.body;

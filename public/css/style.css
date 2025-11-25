@@ -1,4 +1,4 @@
-/* --- VARIABLES & RESET --- */
+
 :root {
     --pitch-green: #2ecc71;
     --dark-green: #27ae60;
@@ -22,14 +22,11 @@ body {
     padding-top: 40px;
 }
 
-/* --- TYPOGRAPHY --- */
 h1, h2, h3 { font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: 1px; }
 
-/* --- LAYOUT --- */
 .container { width: 100%; max-width: 900px; padding: 0 20px; z-index: 2; position: relative; }
 .hidden { display: none !important; }
 
-/* --- LOGIN CARD --- */
 .main-card {
     background: white;
     padding: 40px;
@@ -45,7 +42,6 @@ h1, h2, h3 { font-family: 'Oswald', sans-serif; text-transform: uppercase; lette
 .card-header h1 { font-size: 2.5rem; margin-bottom: 5px; }
 .card-header p { color: #7f8c8d; margin-bottom: 30px; }
 
-/* --- INPUTS & BUTTONS --- */
 .input-group {
     position: relative;
     margin-bottom: 15px;
@@ -61,7 +57,7 @@ input {
     width: 100%;
     padding: 12px 15px 12px 45px;
     border: 2px solid #ecf0f1;
-    border-radius: 50px; /* Rounded like a pill */
+    border-radius: 50px;
     font-size: 16px;
     outline: none;
     transition: 0.3s;
@@ -87,7 +83,6 @@ button:active { transform: scale(0.98); }
 .btn-danger { background: var(--danger); color: white; width: auto; padding: 8px 20px; font-size: 1rem; }
 .btn-success { background: var(--night-black); color: var(--pitch-green); }
 
-/* --- SCOREBOARD (HEADER) --- */
 .scoreboard {
     background: var(--night-black);
     color: white;
@@ -103,7 +98,6 @@ button:active { transform: scale(0.98); }
 .user-profile { font-family: 'Oswald'; font-size: 1.2rem; display: flex; align-items: center; gap: 10px; }
 .app-title { font-weight: bold; letter-spacing: 2px; color: var(--gold); display: none; }
 
-/* --- ADMIN PANEL --- */
 .admin-panel {
     background: rgba(255,255,255,0.9);
     padding: 20px;
@@ -115,7 +109,6 @@ button:active { transform: scale(0.98); }
 .admin-grid input { flex: 1; }
 .admin-grid button { flex: 0 0 100px; }
 
-/* --- QUIZ GRID --- */
 .section-title { color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.5); margin-bottom: 20px; border-bottom: 2px dashed rgba(255,255,255,0.3); padding-bottom: 10px; display: inline-block; }
 
 .grid-layout {
@@ -172,23 +165,21 @@ details[open] summary::after { content: ' ▲'; }
 
 @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
 
-/* Responsive Tweaks */
 @media (min-width: 600px) {
     .app-title { display: block; }
 }
-/* --- INTERACTIVE QUIZ STYLES --- */
 
 .quiz-input-group {
-    display: flex;         /* Active le mode flexible */
-    width: 100%;           /* Prend toute la largeur de la carte */
-    gap: 10px;             /* Espace entre l'input et le bouton */
+    display: flex;         
+    width: 100%;           
+    gap: 10px;             
     margin-top: 15px;
 }
 
 .quiz-input {
-    flex-grow: 1;          /* [IMPORTANT] Force l'input à prendre tout l'espace vide */
-    width: 100%;           /* Sécurité supplémentaire */
-    min-width: 0;          /* Empêche l'input de déborder */
+    flex-grow: 1;          
+    width: 100%;           
+    min-width: 0;         
     padding: 12px;
     border: 2px solid #ddd;
     border-radius: 8px;
@@ -204,12 +195,12 @@ details[open] summary::after { content: ' ▲'; }
 }
 
 .check-btn {
-    flex-shrink: 0;        /* [IMPORTANT] Empêche le bouton de rétrécir */
-    width: auto;           /* La largeur s'adapte au texte "SHOOT!" */
+    flex-shrink: 0;        
+    width: auto;           
     background: var(--night-black);
     color: white;
     border: none;
-    padding: 0 25px;       /* Un peu plus large pour le style */
+    padding: 0 25px;       
     border-radius: 8px;
     cursor: pointer;
     font-family: 'Oswald', sans-serif;
@@ -221,10 +212,10 @@ details[open] summary::after { content: ' ▲'; }
 .check-btn:hover {
     background: var(--gold);
     color: var(--night-black);
-    transform: translateY(-2px); /* Petit effet de rebond */
+    transform: translateY(-2px);
 }
 
-/* Feedback Messages (Reste inchangé) */
+
 .feedback-msg {
     margin-top: 15px;
     padding: 15px;

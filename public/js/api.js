@@ -1,13 +1,10 @@
 const API_URL = 'http://localhost:3000/api';
 
-// Fonction générique pour appeler l'API
 async function apiCall(endpoint, method = 'GET', body = null) {
-    // Récupérer le token stocké dans le LocalStorage
     const token = localStorage.getItem('jwt_token');
 
     const headers = { 'Content-Type': 'application/json' };
 
-    // Si on a un token, on l'ajoute aux headers (Standard Authorization: Bearer)
     if (token) {
         headers['Authorization'] = `Bearer ${token}`;
     }
@@ -22,10 +19,9 @@ async function apiCall(endpoint, method = 'GET', body = null) {
     try {
         const response = await fetch(`${API_URL}${endpoint}`, options);
 
-        // Gestion des erreurs 401 (Token expiré ou invalide)
         if (response.status === 401) {
             alert("Session expirée, veuillez vous reconnecter.");
-            localStorage.removeItem('jwt_token'); // On nettoie le LocalStorage [cite: 129]
+            localStorage.removeItem('jwt_token'); 
             localStorage.removeItem('user_info');
             window.location.reload();
             return;

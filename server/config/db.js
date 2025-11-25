@@ -1,5 +1,5 @@
 const mysql = require('mysql2');
-require('dotenv').config({ path: './.env' }); // Charge les variables du fichier .env
+require('dotenv').config({ path: './.env' }); 
 
 const db = mysql.createConnection({
     host: process.env.DB_HOST,
